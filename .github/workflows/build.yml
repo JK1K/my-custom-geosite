@@ -15,7 +15,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.22'
+          go-version-file: './geosite-src/go.mod'
 
       - name: Get current date
         id: date
@@ -166,7 +166,7 @@ jobs:
       # 4. RELEASE
       # =========================================================
       - name: Release to GitHub
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.date.outputs.date }}
           name: "Release ${{ steps.date.outputs.date }}" # Sets a nice title
