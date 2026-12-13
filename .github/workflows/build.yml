@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
-          go-version-file: '1.22'
+          go-version-file: './geosite-src/go.mod'
 
       - name: Get current date
         id: date
@@ -25,7 +25,7 @@ jobs:
       # 1. BUILD GEOSITE.DAT
       # =========================================================
       - name: Checkout v2fly/domain-list-community
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: v2fly/domain-list-community
           path: ./geosite-src
@@ -117,7 +117,7 @@ jobs:
       # 2. BUILD GEOIP.DAT
       # =========================================================
       - name: Checkout v2fly/geoip
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: v2fly/geoip
           path: ./geoip-src
@@ -166,15 +166,14 @@ jobs:
       # 4. RELEASE
       # =========================================================
       - name: Release to GitHub
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.date.outputs.date }}
-          name: "Release ${{ steps.date.outputs.date }}" # Sets a nice title
-          files: |
-            geosite.dat
-            geosite.dat.sha256sum
-            geoip.dat
-            geoip.dat.sha256sum
-          token: ${{ secrets.GITHUB_TOKEN }}
-          prerelease: false
-          make_latest: true # Explicitly tells GitHub this is the new 'Latest'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.date.outputs.date }}" \
+            geosite.dat \
+            geosite.dat.sha256sum \
+            geoip.dat \
+            geoip.dat.sha256sum \
+            --title "Release ${{ steps.date.outputs.date }}" \
+            --notes "Custom geosite.dat and geoip.dat" \
+            --latest
