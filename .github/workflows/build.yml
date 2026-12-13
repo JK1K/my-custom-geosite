@@ -15,7 +15,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version-file: './geosite-src/go.mod'
+          go-version-file: '1.25'
 
       - name: Get current date
         id: date
