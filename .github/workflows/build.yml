@@ -160,6 +160,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${{ steps.date.outputs.date }}" \
+            --repo "${{ github.repository }}" \
             geosite.dat \
             geosite.dat.sha256sum \
             geoip.dat \
